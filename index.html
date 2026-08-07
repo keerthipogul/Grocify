@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocify</title>
+
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            🛒 Grocify
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Offers</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Cart</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+
+            </ul>
+
+            <form class="d-flex ms-3">
+
+    <input
+        id="searchInput"
+        class="form-control me-2"
+        type="search"
+        placeholder="Search Grocery">
+
+    <button
+    class="btn btn-light"
+    type="button"
+    onclick="searchProducts()">
+    Search
+</button>
+
+</form>
+
+        </div>
+
+    </div>
+</nav>
+<!-- Navbar End -->
+<!-- Hero Section Start -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Side -->
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-success">
+                    Fresh Groceries Delivered to Your Doorstep
+                </h1>
+
+                <p class="lead mt-3">
+                    Shop fresh fruits, vegetables, dairy products, snacks,
+                    beverages and household essentials at affordable prices.
+                </p>
+
+                <div class="mt-4">
+                    <a href="#products" class="btn btn-success btn-lg me-3">
+                        Shop Now
+                    </a>
+
+                    <a href="#categories" class="btn btn-outline-success btn-lg">
+                        Explore
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700"
+                     class="img-fluid rounded shadow"
+                     alt="Groceries">
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+ <!-- Categories Section -->
+<section class="container my-5" id="categories">
+
+    <h2 class="text-center mb-5 text-success fw-bold">
+        Shop by Categories
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card category-card text-center shadow-sm">
+                <img src="https://cdn-icons-png.flaticon.com/512/3194/3194766.png"
+                     class="card-img-top p-3"
+                     height="150">
+                <div class="card-body">
+                    <h5>Fruits</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card category-card text-center shadow-sm">
+                <img src="https://cdn-icons-png.flaticon.com/512/2674/2674486.png"
+                     class="card-img-top p-3"
+                     height="150">
+                <div class="card-body">
+                    <h5>Dairy</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card category-card text-center shadow-sm">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png"
+                     class="card-img-top p-3"
+                     height="150">
+                <div class="card-body">
+                    <h5>Snacks</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card category-card text-center shadow-sm">
+                <img src="https://cdn-icons-png.flaticon.com/512/3050/3050158.png"
+                     class="card-img-top p-3"
+                     height="150">
+                <div class="card-body">
+                    <h5>Beverages</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card category-card text-center shadow-sm">
+                <img src="https://cdn-icons-png.flaticon.com/512/3082/3082037.png"
+                     class="card-img-top p-3"
+                     height="150">
+                <div class="card-body">
+                    <h5>Household</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Featured Products -->
+<section class="container my-5" id="products">
+
+    <h2 class="text-center text-success fw-bold mb-5">
+        Featured Products
+    </h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+
+            <select id="categoryFilter" class="form-select" onchange="filterProducts()">
+
+                <option value="all">All Categories</option>
+                <option value="fruits">Fruits</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="dairy">Dairy</option>
+                <option value="snacks">Snacks</option>
+                <option value="beverages">Beverages</option>
+                <option value="bakery">Bakery</option>
+                <option value="grains">Grains</option>
+
+            </select>
+
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Product 1 -->
+        <div class="col-md-3 product-item fruits" id="appleCard">
+            <div class="card product-card shadow h-100">
+
+                <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400"
+                     class="card-img-top"
+                     alt="Apple">
+
+                <div class="card-body text-center">
+
+                    <h5>Apples</h5>
+
+                    <p class="text-success fw-bold">
+                        ₹120 / Kg
+                    </p>
+
+                   <button class="btn btn-success w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#appleModal">
+    View Details
+</button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-3 product-item dairy" id="milkCard">
+            <div class="card product-card shadow h-100">
+
+                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400"
+                     class="card-img-top"
+                     alt="Milk">
+
+                <div class="card-body product-card text-center">
+
+                    <h5>Fresh Milk</h5>
+
+                    <p class="text-success fw-bold">
+                        ₹65
+                    </p>
+
+<button class="btn btn-success w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#milkModal">
+    View Details
+</button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-3 product-item snacks" id="chipsCard">
+            <div class="card product-card shadow h-100">
+
+                <img src="images/lays-classic.png"
+                
+                class="card-img-top"
+                     alt="Chips">
+
+                <div class="card-body text-center">
+
+                   <h5>Lay's</h5>
+
+                    <p class="text-success fw-bold">
+                        ₹40
+                    </p>
+
+<button class="btn btn-success w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#laysModal">
+    View Details
+</button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-3 product-item vegetables " id="tomatoCard">
+    <div class="card product-card shadow h-100">
+
+        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400"
+     class="card-img-top"
+     alt="Tomatoes">
+
+        <div class="card-body text-center">
+
+            <h5>Tomatoes</h5>
+
+            <p class="text-success fw-bold">
+                ₹40 / Kg
+            </p>
+
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#tomatoModal">
+                View Details
+            </button>
+
+                </div>
+
+            </div>
+        </div>
+        <!-- Product 5 -->
+<div class="col-md-3 product-item fruits" id="bananaCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400" class="card-img-top" alt="Bananas">
+        <div class="card-body text-center">
+            <h5>Bananas</h5>
+            <p class="text-success fw-bold">₹60 / Dozen</p>
+            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#bananaModal">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 6 -->
+<div class="col-md-3 product-item vegetables" id="OnionsCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400" class="card-img-top" alt="Onions">
+        <div class="card-body text-center">
+            <h5>Onions</h5>
+            <p class="text-success fw-bold">₹35 / Kg</p>
+            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#onionModal">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 7 -->
+<div class="col-md-3 product-item vegetables" id="PotatoesCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" class="card-img-top" alt="Potatoes">
+        <div class="card-body text-center">
+            <h5>Potatoes</h5>
+            <p class="text-success fw-bold">₹30 / Kg</p>
+            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#potatoModal">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 8 -->
+<div class="col-md-3 product-item fruits" id="CarrotsCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1447175008436-054170c2e979?w=400" class="card-img-top" alt="Carrots">
+        <div class="card-body text-center">
+            <h5>Carrots</h5>
+            <p class="text-success fw-bold">₹50 / Kg</p>
+            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#carrotModal">View Details</button>
+        </div>
+    </div>
+</div>
+<!-- Product 9 -->
+<div class="col-md-3 product-item vegetables" id="SpinachCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400"
+             class="card-img-top"
+             alt="Spinach">
+        <div class="card-body text-center">
+            <h5>Fresh Spinach</h5>
+            <p class="text-success fw-bold">₹25 / Bunch</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#spinachModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 10 -->
+<div class="col-md-3 product-item dairy" id="EggsCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400"
+             class="card-img-top"
+             alt="Eggs">
+        <div class="card-body text-center">
+            <h5>Farm Eggs</h5>
+            <p class="text-success fw-bold">₹90 / Dozen</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#eggModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 11 -->
+<div class="col-md-3 product-item bakery" id="BreadCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"
+             class="card-img-top"
+             alt="Bread">
+        <div class="card-body text-center">
+            <h5>Brown Bread</h5>
+            <p class="text-success fw-bold">₹45 / Pack</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#breadModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 12 -->
+<div class="col-md-3 product-item dairy" id="ButterCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1589985270958-b0f5c4d3b7f2?w=400"
+             class="card-img-top"
+             alt="Butter">
+        <div class="card-body text-center">
+            <h5>Amul Butter</h5>
+            <p class="text-success fw-bold">₹55 / 100g</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#butterModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 13 -->
+<div class="col-md-3 product-item grains" id="RiceCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"
+             class="card-img-top"
+             alt="Rice">
+        <div class="card-body text-center">
+            <h5>Basmati Rice</h5>
+            <p class="text-success fw-bold">₹70 / Kg</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#riceModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 14 -->
+<div class="col-md-3 product-item beverages" id="Coca-ColaCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400"
+             class="card-img-top"
+             alt="Coca-Cola">
+        <div class="card-body text-center">
+            <h5>Coca-Cola</h5>
+            <p class="text-success fw-bold">₹40 / Bottle</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#cokeModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product 15 -->
+<div class="col-md-3 product-item snacks" id="CookiesCard">
+    <div class="card product-card shadow h-100">
+        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400"
+             class="card-img-top"
+             alt="Oreo">
+        <div class="card-body text-center">
+            <h5>Chacolate Cookies</h5>
+            <p class="text-success fw-bold">₹30 / Pack</p>
+            <button class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#CookieModal">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+</section>
+<!-- Offers Section -->
+<section class="container my-5">
+
+    <h2 class="text-center text-success fw-bold mb-4">
+        Today's Special Offers
+    </h2>
+
+    <div id="offerCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner rounded shadow">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="bg-success text-white text-center p-5">
+                    <h1>🥭 50% OFF on Fresh Fruits</h1>
+                    <p>Offer valid till this weekend</p>
+                    <button class="btn btn-light">Shop Now</button>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="bg-warning text-dark text-center p-5">
+                    <h1>🎉 Festival Special Deals</h1>
+                    <p>Buy More & Save More</p>
+                    <button class="btn btn-dark">Explore Offers</button>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <div class="bg-danger text-white text-center p-5">
+                    <h1>🛒 Combo Offer</h1>
+                    <p>Buy 2 Products & Get 1 Free</p>
+                    <button class="btn btn-light">Grab Now</button>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#offerCarousel"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#offerCarousel"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Apple Modal -->
+<div class="modal fade" id="appleModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Fresh Apples</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600"
+                 class="img-fluid rounded">
+          </div>
+          <div class="col-md-6">
+            <h2 class="text-success fw-bold">₹120</h2>
+            <div class="mb-2">⭐⭐⭐⭐⭐ <b>4.8</b> <small>(245 Reviews)</small></div>
+            <span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+            <hr>
+            <h5>Select Pack Size</h5>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="applePack" checked>
+              <label class="form-check-label">500g (3 Apples) - ₹60</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="applePack">
+              <label class="form-check-label">1 Kg (6 Apples) - ₹120</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="applePack">
+              <label class="form-check-label">2 Kg Family Pack - ₹230</label>
+            </div>
+            <p class="mt-3">Fresh farm apples rich in vitamins and minerals.</p>
+            <input type="number" class="form-control mb-3" value="1" min="1">
+            <button class="btn btn-success w-100"
+        onclick="addToCart('Apples',120)">
+    Add to Cart
+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Milk Modal -->
+<div class="modal fade" id="milkModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Fresh Milk</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600"
+                 class="img-fluid rounded">
+          </div>
+
+          <div class="col-md-6">
+
+            <h2 class="text-success">₹65</h2>
+
+            <p>⭐⭐⭐⭐⭐ <b>4.8</b> (180 Reviews)</p>
+
+            <span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+            <hr>
+
+            <h5>Select Size</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" checked name="milk">
+              <label class="form-check-label">500 ml - ₹35</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="milk">
+              <label class="form-check-label">1 Litre - ₹65</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="milk">
+              <label class="form-check-label">2 Litres - ₹125</label>
+            </div>
+
+            <p class="mt-3">
+              Pure fresh milk collected every morning.
+            </p>
+
+            <input type="number" class="form-control mb-3" value="1" min="1">
+
+            <button class="btn btn-success w-100"
+        onclick="addToCart('Milk',65)">
+    Add to Cart
+</button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Lay's Modal -->
+<div class="modal fade" id="laysModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Lay's Chips</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="images/lays-classic.png"
+                 class="img-fluid rounded">
+          </div>
+
+          <div class="col-md-6">
+
+            <h2 class="text-success">₹40</h2>
+
+            <p>⭐⭐⭐⭐⭐ <b>4.9</b> (320 Reviews)</p>
+
+            <span class="badge bg-success">
+              🚚 Delivery in 15 Minutes
+            </span>
+
+            <hr>
+
+            <h5>Select Flavour</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" checked name="chips">
+              <label class="form-check-label">Classic</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="chips">
+              <label class="form-check-label">Magic Masala</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="chips">
+              <label class="form-check-label">Cream & Onion</label>
+            </div>
+
+            <p class="mt-3">
+              Crispy and delicious Lay's chips.
+            </p>
+
+            <input type="number" class="form-control mb-3" value="1" min="1">
+
+            <button class="btn btn-success w-100" onclick="addToCart('Lays',40)">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Tomato Modal -->
+<div class="modal fade" id="tomatoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Fresh Tomatoes</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600"
+     class="img-fluid rounded"
+     alt="Fresh Tomatoes">
+          </div>
+
+          <div class="col-md-6">
+
+            <h2 class="text-success">₹40</h2>
+
+            <p>⭐⭐⭐⭐⭐ <b>4.7</b> (210 Reviews)</p>
+
+            <span class="badge bg-success">
+              🚚 Delivery in 15 Minutes
+            </span>
+
+            <hr>
+
+            <h5>Select Quantity</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" checked name="veg">
+              <label class="form-check-label">250 g - ₹25</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="veg">
+              <label class="form-check-label">500 g - ₹50</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="veg">
+              <label class="form-check-label">1 Kg - ₹90</label>
+            </div>
+
+            <p class="mt-3">
+              Fresh and juicy tomatoes sourced directly from local farms. Rich in vitamins and perfect for daily cooking.
+            </p>
+
+            <input type="number" class="form-control mb-3" value="1" min="1">
+
+            <button class="btn btn-success w-100" onclick="addToCart('Tomatoes',40)">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Banana Modal -->
+<div class="modal fade" id="bananaModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Fresh Bananas</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=600"
+                 class="img-fluid rounded">
+          </div>
+
+          <div class="col-md-6">
+            <h2 class="text-success">₹60</h2>
+            <p>⭐⭐⭐⭐⭐ <b>4.8</b> (180 Reviews)</p>
+
+            <span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+            <hr>
+
+            <h5>Select Quantity</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" checked name="banana">
+              <label class="form-check-label">6 Bananas - ₹30</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="banana">
+              <label class="form-check-label">12 Bananas - ₹60</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="banana">
+              <label class="form-check-label">24 Bananas - ₹115</label>
+            </div>
+
+            <p class="mt-3">
+              Fresh and naturally sweet bananas rich in potassium.
+            </p>
+
+            <input type="number" class="form-control mb-3" value="1" min="1">
+
+            <button class="btn btn-success w-100"
+            onclick="addToCart('Bananas',60)">Add to Cart</button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Onion Modal -->
+<div class="modal fade" id="onionModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Fresh Onions</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+<h2 class="text-success">₹35</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.7</b> (140 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Quantity</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="onion">
+<label class="form-check-label">500 g - ₹18</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="onion">
+<label class="form-check-label">1 Kg - ₹35</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="onion">
+<label class="form-check-label">2 Kg - ₹68</label>
+</div>
+
+<p class="mt-3">
+Fresh onions directly from local farms.
+</p>
+
+<input type="number" class="form-control mb-3" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Onions',35)"></button>Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Potato Modal -->
+<div class="modal fade" id="potatoModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Fresh Potatoes</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹30</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.8</b> (170 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Quantity</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="potato">
+<label class="form-check-label">500 g - ₹15</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="potato">
+<label class="form-check-label">1 Kg - ₹30</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="potato">
+<label class="form-check-label">2 Kg - ₹58</label>
+</div>
+
+<p class="mt-3">
+Fresh potatoes perfect for curries and fries.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Potatoes',30)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Carrot Modal -->
+<div class="modal fade" id="carrotModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Fresh Carrots</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1447175008436-054170c2e979?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹50</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.9</b> (155 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Quantity</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="carrot">
+<label class="form-check-label">500 g - ₹25</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="carrot">
+<label class="form-check-label">1 Kg - ₹50</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="carrot">
+<label class="form-check-label">2 Kg - ₹95</label>
+</div>
+
+<p class="mt-3">
+Crunchy fresh carrots rich in vitamins and nutrients.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Carrots',50)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Spinach Modal -->
+<div class="modal fade" id="spinachModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Fresh Spinach</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600" class="img-fluid rounded">
+          </div>
+
+          <div class="col-md-6">
+            <h2 class="text-success">₹25</h2>
+
+            <p>⭐⭐⭐⭐⭐ <b>4.8</b> (120 Reviews)</p>
+
+            <span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+            <hr>
+
+            <h5>Select Quantity</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" checked name="spinach">
+              <label class="form-check-label">1 Bunch - ₹25</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="spinach">
+              <label class="form-check-label">2 Bunches - ₹48</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="spinach">
+              <label class="form-check-label">4 Bunches - ₹95</label>
+            </div>
+
+            <p class="mt-3">
+              Fresh green spinach rich in iron and vitamins.
+            </p>
+
+            <input class="form-control mb-3" type="number" value="1">
+
+            <button class="btn btn-success w-100" onclick="addToCart('Spinach',25)">Add to Cart</button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Egg Modal -->
+<div class="modal fade" id="eggModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Farm Fresh Eggs</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹90</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.9</b> (210 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Pack</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="egg">
+<label class="form-check-label">6 Eggs - ₹45</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="egg">
+<label class="form-check-label">12 Eggs - ₹90</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="egg">
+<label class="form-check-label">30 Eggs - ₹220</label>
+</div>
+
+<p class="mt-3">
+Farm fresh eggs packed daily.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Brown Bread',45)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Bread Modal -->
+<div class="modal fade" id="breadModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Brown Bread</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹45</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.7</b> (160 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Pack</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="bread">
+<label class="form-check-label">1 Pack - ₹45</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="bread">
+<label class="form-check-label">2 Packs - ₹88</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="bread">
+<label class="form-check-label">4 Packs - ₹170</label>
+</div>
+
+<p class="mt-3">
+Freshly baked soft brown bread.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Amul Butter',55)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Butter Modal -->
+<div class="modal fade" id="butterModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Amul Butter</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1589985270958-b0f5c4d3b7f2?w=600" class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹55</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.9</b> (280 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Pack</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="butter">
+<label class="form-check-label">100 g - ₹55</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="butter">
+<label class="form-check-label">200 g - ₹105</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="butter">
+<label class="form-check-label">500 g - ₹255</label>
+</div>
+
+<p class="mt-3">
+Creamy and delicious Amul butter.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Basmati Rice',70)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Rice Modal -->
+<div class="modal fade" id="riceModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Basmati Rice</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600"
+                 class="img-fluid rounded">
+          </div>
+
+          <div class="col-md-6">
+
+            <h2 class="text-success">₹70</h2>
+
+            <p>⭐⭐⭐⭐⭐ <b>4.8</b> (230 Reviews)</p>
+
+            <span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+            <hr>
+
+            <h5>Select Pack</h5>
+
+            <div class="form-check">
+              <input class="form-check-input" checked type="radio" name="rice">
+              <label class="form-check-label">1 Kg - ₹70</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="rice">
+              <label class="form-check-label">5 Kg - ₹340</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="rice">
+              <label class="form-check-label">10 Kg - ₹670</label>
+            </div>
+
+            <p class="mt-3">
+              Premium quality basmati rice with rich aroma.
+            </p>
+
+            <input class="form-control mb-3" type="number" value="1">
+
+            <button class="btn btn-success w-100" onclick="addToCart('Coca-Cola',40)">Add to Cart</button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Coke Modal -->
+<div class="modal fade" id="cokeModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Coca-Cola</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600"
+class="img-fluid rounded">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹40</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.9</b> (310 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Size</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="coke">
+<label class="form-check-label">500 ml - ₹40</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="coke">
+<label class="form-check-label">1 Litre - ₹75</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="coke">
+<label class="form-check-label">2 Litres - ₹140</label>
+</div>
+
+<p class="mt-3">
+Enjoy the refreshing taste of Coca-Cola anytime.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100" onclick="addToCart('Chocolate Cookies',30)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Chacolate Cookie Modal -->
+<div class="modal fade" id="CookieModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Chacolate Cookies</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row">
+
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600"
+class="img-fluid rounded"
+alt="Chacolate Cookies">
+</div>
+
+<div class="col-md-6">
+
+<h2 class="text-success">₹30</h2>
+
+<p>⭐⭐⭐⭐⭐ <b>4.8</b> (270 Reviews)</p>
+
+<span class="badge bg-success">🚚 Delivery in 15 Minutes</span>
+
+<hr>
+
+<h5>Select Pack</h5>
+
+<div class="form-check">
+<input class="form-check-input" checked type="radio" name="oreo">
+<label class="form-check-label">1 Pack - ₹30</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="oreo">
+<label class="form-check-label">2 Packs - ₹58</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="oreo">
+<label class="form-check-label">5 Packs - ₹145</label>
+</div>
+
+<p class="mt-3">
+Crunchy chocolate cookies baked with rich cocoa and premium ingredients. Perfect for tea time and snacks.
+</p>
+
+<input class="form-control mb-3" type="number" value="1">
+
+<button class="btn btn-success w-100">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Shopping Cart -->
+<section class="container my-5">
+    <h2 class="text-success text-center mb-4">Shopping Cart</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <ul id="cartItems" class="list-group mb-3">
+            </ul>
+
+            <h4>Total : ₹<span id="total">0</span></h4>
+
+        </div>
+    </div>
+</section>
+<!-- Checkout Section -->
+<section class="container my-5">
+
+    <h2 class="text-center text-success mb-4">
+        Checkout
+    </h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form id="checkoutForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text"
+                           class="form-control"
+                           id="customerName"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           id="customerPhone"
+                           placeholder="Enter phone number"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Delivery Address</label>
+                    <textarea class="form-control"
+                              id="customerAddress"
+                              rows="3"
+                              placeholder="Enter delivery address"
+                              required></textarea>
+                </div>
+
+                <button type="button"
+                        class="btn btn-success w-100"
+                        onclick="placeOrder()">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Custom JS -->
+<script src="js/script.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
